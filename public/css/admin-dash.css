@@ -1,0 +1,308 @@
+:root {
+    --bg: #f8f4f0;
+    --text: #4b3621;
+    --card: #fff3e6;
+    --primary: #a66b4c;
+    --primary-dark: #8b5a3e;
+    --border: #d9c3ad;
+    --shadow: rgba(0,0,0,0.1);
+
+    --navbar-height: 60px;
+    --sidebar-collapsed: 80px;
+    --sidebar-expanded: 220px;
+}
+
+body {
+    font-family: 'Merriweather', serif;
+    background: var(--bg);
+}
+
+/* Sidebar */
+.sidebar {
+    width: var(--sidebar-collapsed);
+    height:  calc(100vh - var(--navbar-height));
+    position: fixed;
+    top:  var(--navbar-height);
+    left: 0;
+    background: var(--card);
+    box-shadow: 2px 0 6px var(--shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: width 0.3s ease;
+    overflow: hidden;
+    z-index: 900;
+}
+
+.sidebar:hover {
+    width: var(--sidebar-expanded);
+    align-items: flex-start;
+}
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 1rem;
+    transition: all 0.3s ease;
+}
+
+.sidebar-logo img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.sidenav-text {
+    margin-left: 12px;
+    font-size: 18px;
+    font-weight: 600;
+    opacity: 0;
+    max-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    transition: opacity 0.3s ease, max-width 0.3s ease;
+}
+
+.sidebar:hover .sidenav-text {
+    opacity: 1;
+    max-width: 180px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 1rem;
+    width: 100%;
+}
+
+.sidebar li a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 0.75rem 0;
+    color: var(--text);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.sidebar:hover li a {
+    justify-content: flex-start;
+    padding-left: 1.2rem;
+}
+
+.sidebar li a:hover {
+    background-color: var(--primary);
+    color: #fff !important;
+    border-radius: 8px;
+}
+
+/* Main Content */
+.main-content {
+    margin-left: var(--sidebar-collapsed);
+    padding: 2rem;
+    padding-top: calc(var(--navbar-height) + 1rem); /* Less space above page header */
+    transition: margin-left 0.3s ease, padding-top 0.3s ease;
+}
+
+.sidebar:hover ~ .main-content {
+    margin-left: var(--sidebar-expanded);
+}
+
+.sidebar:hover ~ .main-content .page-header,
+.sidebar:hover ~ .main-content .table {
+    transform: translateX(calc(var(--sidebar-expanded) - var(--sidebar-collapsed)));
+}
+
+
+/* Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--navbar-height);
+    background: var(--card);
+    box-shadow: 0 2px 6px var(--shadow);
+    z-index: 1000;
+}
+
+.sidebar:hover ~ .navbar {
+    left: var(--sidebar-expanded);
+    width: calc(100% - var(--sidebar-expanded));
+}
+
+/* Dashboard Cards */
+.card {
+    background: var(--card);
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 5px var(--shadow);
+}
+
+.card-title {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.card-text {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--primary-dark);
+}
+
+/* ================= Dashboard & Table Cards ================= */
+.card {
+    background: var(--card);
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 6px var(--shadow);
+    padding: 1rem;
+}
+
+/* ================= Tables ================= */
+.table {
+   width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    border-radius: 0.5rem;
+    overflow: hidden;
+    box-shadow: 0 2px 5px var(--shadow);
+    transition: transform 0.3s ease; 
+    
+}
+
+.table th,
+.table td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+}
+
+.table th {
+    background: #f3f2f1;
+    font-weight: 600;
+}
+
+.table tbody tr:hover {
+    background-color: #f5f5f5;
+}
+
+/* ================= Buttons ================= */
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+    color: #fff;
+}
+
+.btn-warning {
+    background-color: #ffc107;
+    border-color: #ffc107;
+    color: #212529;
+}
+
+.btn-warning:hover {
+    background-color: #e0a800;
+    border-color: #e0a800;
+    color: #fff;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    border-color: #dc3545;
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background-color: #b02a37;
+    border-color: #b02a37;
+}
+
+/* ================= Badges ================= */
+.badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+}
+
+.badge.bg-success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.badge.bg-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* ================= Pagination ================= */
+.pagination {
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+.pagination .page-link {
+    color: var(--primary);
+}
+
+.pagination .page-link:hover {
+    color: var(--primary-dark);
+    background-color: #f3f2f1;
+    border-color: var(--border);
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--primary);
+    border-color: var(--primary-dark);
+    color: #fff;
+}
+
+/* ---------------- Page Header ---------------- */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: var(--card);
+    box-shadow: 0 2px 6px var(--shadow);
+    /* margin-top: calc(var(--navbar-height) + 0); */
+    border-radius: 0.5rem; 
+    transition: transform 0.3s ease;
+}
+
+.page-header h1 {
+    font-size: 1.5rem;
+    color: var(--text);
+}
+
+.page-header .btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+
+.page-header .btn-primary:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+/* ---------------- Sidebar Icons Fix ---------------- */
+.sidebar li a i {
+    font-size: 1.25rem;
+    width: 30px;
+    text-align: center;
+    color: var(--text);
+}
+
+.sidebar li a:hover i {
+    color: #fff;
+}
+

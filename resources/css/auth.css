@@ -1,0 +1,115 @@
+/* Reset some default styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Body styling with gradient background */
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #6c5ce7, #00b894);
+}
+
+/* Container for forms */
+.container {
+    background: #fff;
+    padding: 40px 30px;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    width: 100%;
+    max-width: 400px;
+    transition: transform 0.3s ease;
+}
+
+/* Slight hover lift effect */
+.container:hover {
+    transform: translateY(-5px);
+}
+
+/* Headings */
+.container h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #2f3640;
+    font-size: 28px;
+}
+
+/* Form fields */
+.container form div {
+    margin-bottom: 15px;
+}
+
+.container label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #2f3640;
+}
+
+.container input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dcdde1;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: border 0.3s;
+}
+
+.container input:focus {
+    border-color: #6c5ce7;
+    outline: none;
+}
+
+/* Submit button */
+.container button {
+    width: 100%;
+    padding: 12px;
+    background-color: #6c5ce7;
+    border: none;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.container button:hover {
+    background-color: #341f97;
+    transform: translateY(-2px);
+}
+
+/* Footer links */
+.container p {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+    color: #718093;
+}
+
+.container p a {
+    color: #6c5ce7;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.container p a:hover {
+    text-decoration: underline;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 480px) {
+    .container {
+        padding: 30px 20px;
+        margin: 0 10px;
+    }
+    
+    .container h1 {
+        font-size: 24px;
+    }
+}

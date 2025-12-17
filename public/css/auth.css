@@ -1,0 +1,127 @@
+/* ===================================================================
+   ROOT + RESET
+=================================================================== */
+:root {
+    --bg: #f8f4f0;            /* light warm beige background */
+    --text: #4b3621;           /* dark text */
+    --card: #fff3e6;           /* card background */
+    --primary: #a66b4c;        /* main color */
+    --primary-dark: #8b5a3e;   /* hover color */
+    --border: #d9c3ad;         /* input border */
+    --shadow: rgba(0,0,0,0.1); /* box shadow */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Merriweather', sans-serif;
+    background-color: var(--bg);
+    display: flex;
+    flex-direction: column;       /* stack back button + form */
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+/* ===================================================================
+   BACK BUTTON
+=================================================================== */
+.btn-back { 
+    display: inline-block; 
+    padding: 8px 16px; /* smaller padding */ 
+    border-radius: 6px; 
+    background: var(--primary); 
+    color: #fff; 
+    text-decoration: none; 
+    font-size: 14px; /* smaller font */ 
+    transition: background 0.3s; 
+} 
+.btn-back:hover { 
+    background: var(--primary-dark); 
+} 
+.back-btn-container { 
+    max-width: 400px;
+     margin: 0 auto 1rem auto; /* center horizontally + space below */ 
+     text-align: left; /* optional: align to left */ 
+    }
+
+/* ===================================================================
+   FORM CONTAINER
+=================================================================== */
+.container {
+    width: 100%;
+    max-width: 400px;
+    background: var(--card);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px var(--shadow);
+}
+
+.container h1 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+}
+
+/* ===================================================================
+   INPUTS
+=================================================================== */
+.container input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+/* ===================================================================
+   BUTTONS
+=================================================================== */
+.container button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.container button:hover {
+    background: var(--primary-dark);
+}
+
+/* ===================================================================
+   LINKS (Forgot Password / Register)
+=================================================================== */
+.forgot-password,
+.register.link {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+.forgot-password a,
+.register.link a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: background 0.3s, color 0.3s;
+}
+
+.forgot-password a:hover,
+.register.link a:hover {
+    background: var(--primary);
+    color: #fff;
+    text-decoration: none;
+}

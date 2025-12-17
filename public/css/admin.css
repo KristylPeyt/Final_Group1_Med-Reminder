@@ -1,0 +1,169 @@
+/* ===================================================================
+   ROOT VARIABLES + RESET
+=================================================================== */
+:root {
+    --bg: #f8f4f0;            /* light warm beige background */
+    --text: #4b3621;           /* dark text */
+    --card: #fff3e6;           /* card background */
+    --primary: #a66b4c;        /* main color */
+    --primary-dark: #8b5a3e;   /* hover color */
+    --border: #d9c3ad;         /* input border */
+    --shadow: rgba(0,0,0,0.1); /* box shadow */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ===================================================================
+   BODY
+=================================================================== */
+body {
+    font-family: 'Merriweather', sans-serif;
+    background-color: var(--bg);
+    display: flex;
+    flex-direction: column;   /* stack elements vertically */
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+/* ===================================================================
+   FORM CONTAINER
+=================================================================== */
+.container {
+    width: 100%;
+    max-width: 400px;
+    background: var(--card);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px var(--shadow);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+}
+
+/* ===================================================================
+   INPUTS
+=================================================================== */
+form input[type="email"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+/* ===================================================================
+   BUTTONS
+=================================================================== */
+button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+button[type="submit"]:hover {
+    background: var(--primary-dark);
+}
+
+/* ===================================================================
+   MESSAGES (ERROR / SUCCESS)
+=================================================================== */
+.error, .success {
+    font-size: 14px;
+    margin-bottom: 1rem;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.error {
+    background: #fdd;
+    color: #900;
+}
+
+.success {
+    background: #d4edda;
+    color: #155724;
+}
+
+/* ===================================================================
+   LINKS (Back to Login / Forgot Password)
+=================================================================== */
+.back-login {
+    display: block;
+    text-align: center;
+    margin-top: 1.5rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 12px;
+    border-radius: 8px;
+    background: var(--card); /* optional: slight card background */
+    transition: background 0.3s, color 0.3s;
+}
+
+.back-login:hover {
+    background: var(--primary);
+    color: #fff;
+    text-decoration: none;
+}
+
+a[href="{{ route('login') }}"] {
+    display: block;
+    text-align: center;
+    margin-top: 1.5rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: background 0.3s, color 0.3s;
+}
+
+a[href="{{ route('login') }}"]:hover {
+    background: var(--primary);
+    color: #fff;
+    text-decoration: none;
+}
+
+/* ===================================================================
+   BACK BUTTON (Login Page)
+=================================================================== */
+.back-btn-container {
+    width: 100%;
+    max-width: 400px;      /* match the form/container width */
+    margin-bottom: 1rem;   /* space between back button and form */
+    text-align: left;      /* align button to left */
+}
+
+.btn-back {
+    display: inline-block;
+    width: 100%;           /* full width like inputs/buttons */
+    padding: 12px;         /* same height as form buttons */
+    border-radius: 8px;    /* match container buttons */
+    background: var(--primary);
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-back:hover {
+    background: var(--primary-dark);
+}

@@ -1,0 +1,85 @@
+body {
+    font-family: 'Merriweather', sans-serif;
+    background-color: #f3ede7; /* light warm beige */
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    background-color: #fff8f2; /* soft cream */
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    text-align: center;
+    width: 350px;
+}
+
+.card h1 {
+    margin-bottom: 20px;
+    color: #5D3A00; /* dark brown */
+}
+
+.card p {
+    margin-bottom: 30px;
+    color: #6B4C3B; /* medium brown */
+}
+
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.btn {
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    color: white;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.login-btn {
+    background-color: #8B5E3C; /* brown */
+}
+
+.login-btn:hover {
+    background-color: #6E462B; /* darker brown */
+}
+
+.register-btn {
+    background-color: #A9746E; /* lighter brown */
+}
+
+.register-btn:hover {
+    background-color: #8C5F58; /* darker lighter brown */
+}
+
+.forgot-password a {
+    color: #D2691E; /* chocolate brown */
+    text-decoration: none;
+    font-size: 0.9em;
+}
+
+.forgot-password a:hover {
+    text-decoration: underline;
+}
+
+.logo-container {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.logo {
+    width: 150px; /* adjust size */
+    height: auto;
+}
